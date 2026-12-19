@@ -6,8 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentSender
 import kotlinx.coroutines.flow.SharedFlow
-import ua.com.radiokot.camerapp.util.ShareSheetShareEventReceiver.Companion.newIntentSender
-import ua.com.radiokot.camerapp.util.ShareSheetShareEventReceiver.Companion.shareEvents
 import kotlin.random.Random
 
 /**

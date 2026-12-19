@@ -60,11 +60,15 @@ class FsGetOneStampEnvelopePreviewUseCase(
                     .buffered()
                     .let(::ZipInputStream)
                     .use { zipInputStream ->
-                        zipInputStream
-                            .entries()
-                            .find { it.name == OneStampEnvelopeManifestFile }
-                            ?: error("Manifest not found")
+                        val manifest =
+                            zipInputStream
+                                .entries()
+                                .find { it.name == OneStampEnvelopeManifestFile }
+                        if (manifest == null) {
+                            error("Manifest not found")
+                        }
 
+                        // Now the stream is at the manifest file.
                         OneStampEnvelopeManifest.JSON.decodeFromStream(zipInputStream)
                     }
             } catch (e: Exception) {
@@ -184,7 +188,6 @@ class FsGetOneStampEnvelopePreviewUseCase(
         return@withContext EnvelopePreviewResult.Preview(
             message = manifest.message,
             previewStamps = previewStamps,
-            assetFileNamesById = assetFileNamesById,
             allStamps = supportedStamps,
             envelopeContentUri = envelopeContentUri,
         ).also {

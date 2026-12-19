@@ -17,6 +17,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.LayoutDirection
@@ -84,8 +85,10 @@ sealed class StampPosterLayer {
         fontFamilyResolver: FontFamily.Resolver,
     ) : StampPosterLayer() {
 
+        @Suppress("DEPRECATION")
         private val posterTextMeasurer = TextMeasurer(
             defaultDensity = StampPosterDensity,
+            defaultLocaleList = LocaleList.current,
             defaultFontFamilyResolver = fontFamilyResolver,
             defaultLayoutDirection = LayoutDirection.Ltr,
         )

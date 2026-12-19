@@ -30,7 +30,7 @@ class ScanFilesWithMediaScanner(
     ) {
         val pathsArray = Array<String?>(pathsWithMimeType.size) { null }
         val mimeTypesArray = Array<String?>(pathsWithMimeType.size) { null }
-        pathsWithMimeType.forEachIndexed { i, (path, mimeType) ->
+        pathsWithMimeType.forEachIndexed { i, [path, mimeType] ->
             pathsArray[i] = path
             mimeTypesArray[i] = mimeType
         }

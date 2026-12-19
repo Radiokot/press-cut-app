@@ -58,7 +58,7 @@ class SaveEnvelopeStampsScreenViewModel(
     val progress: StateFlow<Float> =
         addProgressFlow
             .sample(100.milliseconds)
-            .map { (addedStampCount, totalStampCount) ->
+            .map { [addedStampCount, totalStampCount] ->
                 addedStampCount.toFloat() / totalStampCount
             }
             .onCompletion { error ->
@@ -73,7 +73,7 @@ class SaveEnvelopeStampsScreenViewModel(
                 }
 
                 emit(1f)
-                delay(800)
+                delay(800.milliseconds)
                 events.emit(Event.Done)
             }
             .stateIn(viewModelScope, SharingStarted.Lazily, 0f)

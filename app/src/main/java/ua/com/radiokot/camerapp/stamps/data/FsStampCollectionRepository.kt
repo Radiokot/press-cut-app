@@ -160,8 +160,12 @@ class FsStampCollectionRepository(
                                 "\ncommand=$rmCommand"
                     }
 
-                    runCatching {
+                    try {
                         safFileLocksmith.unlockAndDelete(directory)
+                    } catch (e: Exception) {
+                        log.error(e) {
+                            "deleteStampCollection(): failed deleting with SAF locksmith"
+                        }
                     }
                 }
             }

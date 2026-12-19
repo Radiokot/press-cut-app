@@ -41,7 +41,7 @@ class GetStampCollectionsWithSamplesUseCase(
                     .map { allStamps ->
                         allStamps
                             .groupBy(Stamp::collectionId)
-                            .mapValues { (_, collectionStamps) ->
+                            .mapValues { [_, collectionStamps] ->
                                 collectionStamps
                                     .sortedWith(stampComparator)
                                     .take(3)

@@ -72,7 +72,6 @@ import ua.com.radiokot.camerapp.ui.rememberLeFieldTextStyle
 import ua.com.radiokot.camerapp.util.barsAndCutoutPadding
 import ua.com.radiokot.camerapp.util.doNothing
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EditStampPosterTextDialog(
     inputState: TextFieldState,
@@ -124,7 +123,6 @@ fun EditStampPosterTextDialog(
 }
 
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EditStampPosterTextDialogLayoutContent(
     row: RowScope?,

@@ -81,7 +81,6 @@ fun NavGraphBuilder.saveEnvelopeStampsDestination(
 }
 
 private const val DestinationCollectionId = "DestinationCollectionId"
-private const val EnvelopeContentUri = "EnvelopeContentUri"
 
 const val SaveEnvelopeStampsRoute =
     "saveEnvelopeStamps?destinationCollectionId={$DestinationCollectionId}"

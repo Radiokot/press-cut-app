@@ -62,6 +62,7 @@ import androidx.compose.ui.util.fastCoerceAtLeast
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import ua.com.radiokot.camerapp.R
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * @param progressState value in [0..1] range
@@ -219,10 +220,10 @@ private fun ProgressBarInteractivePreview() {
     val progressState = produceState(0f) {
         while (isActive) {
             repeat(10) {
-                delay(400)
+                delay(400.milliseconds)
                 value = (it + 1) / 10f
             }
-            delay(1000)
+            delay(1000.milliseconds)
             value = 0f
         }
     }

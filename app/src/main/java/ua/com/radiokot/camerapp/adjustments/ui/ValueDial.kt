@@ -68,7 +68,7 @@ fun ValueDial(
         minValue,
         saver = LazyListState.Saver,
     ) {
-        val (initialFirstVisibleItemIndex, initialFirstVisibleItemScrollOffset) =
+        val [initialFirstVisibleItemIndex, initialFirstVisibleItemScrollOffset] =
             toIndexAndOffset(
                 minValue = minValue,
                 step = step,
@@ -112,10 +112,10 @@ fun ValueDial(
         valueFlow
             .filter { it != internalValueState.intValue }
             .collect { valueToSnapTo ->
-                val (
+                val [
                     itemIndex,
                     itemScrollOffset,
-                ) = toIndexAndOffset(
+                ] = toIndexAndOffset(
                     minValue = minValue,
                     step = step,
                     itemSpacingPx = spacingPx,

@@ -182,7 +182,7 @@ fun OneStampEnvelopeManifest.Stamp.toStamp(
     val fileName =
         assetFileNamesById[previewAssetId]
             ?: error("Stamp preview asset not found")
-    val (oneStampShapeKind, pressCutShapeKind, shapeOrientation) = stampShape
+    val [oneStampShapeKind, pressCutShapeKind, shapeOrientation] = stampShape
     val shapeKind = pressCutShapeKind ?: oneStampShapeKind
 
     return Stamp(

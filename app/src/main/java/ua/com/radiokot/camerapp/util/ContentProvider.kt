@@ -44,12 +44,14 @@ fun ContentProvider.openPipeHelper(
         // and don't even read the data which breaks the pipe sometimes.
         // So far I didn't find a way to check if the reader is reading.
         runBlocking {
-            runCatching {
+            try {
                 writer(
                     ParcelFileDescriptor.AutoCloseOutputStream(
                         outputFileDescriptor
                     )
                 )
+            } catch (_: Exception) {
+                // Whatever.
             }
         }
     }
@@ -64,7 +66,7 @@ fun MatrixCursor(
     val columnNames = Array(valuesByColumnName.size) { "" }
     val columnValues = Array<Any>(valuesByColumnName.size) { }
 
-    valuesByColumnName.entries.forEachIndexed { i, (columnName, columnValue) ->
+    valuesByColumnName.entries.forEachIndexed { i, [columnName, columnValue] ->
         columnNames[i] = columnName
         columnValues[i] = columnValue
     }

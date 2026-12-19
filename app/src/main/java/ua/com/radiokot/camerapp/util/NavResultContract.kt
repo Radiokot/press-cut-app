@@ -81,7 +81,7 @@ class NavResultContract<in Request, Result>(
             initialValue = null
         )
             .filterNotNull()
-            .map { (value, _) ->
+            .map { [value, _] ->
                 set<Pair<T, Long>>(key, null)
                 value
             }

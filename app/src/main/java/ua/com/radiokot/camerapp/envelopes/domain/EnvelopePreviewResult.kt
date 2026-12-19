@@ -30,7 +30,6 @@ sealed interface EnvelopePreviewResult {
          * Some stamps with extracted image URIs, can be shown.
          */
         val previewStamps: List<Stamp>,
-        val assetFileNamesById: Map<String, String>,
         /**
          * All the stamps in the envelope,
          * need image extraction before can be shown

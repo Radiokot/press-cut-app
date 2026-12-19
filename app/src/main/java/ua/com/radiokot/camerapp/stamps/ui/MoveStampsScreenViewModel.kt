@@ -70,7 +70,7 @@ class MoveStampsScreenViewModel(
     val progress: StateFlow<Float> =
         moveProgressFlow
             .sample(100.milliseconds)
-            .map { (movedFileCount, totalFileCount) ->
+            .map { [movedFileCount, totalFileCount] ->
                 movedFileCount.toFloat() / totalFileCount
             }
             .onStart {
@@ -100,7 +100,7 @@ class MoveStampsScreenViewModel(
                 }
 
                 emit(1f)
-                delay(800)
+                delay(800.milliseconds)
                 events.emit(Event.Done)
             }
             .stateIn(viewModelScope, SharingStarted.Lazily, 0f)

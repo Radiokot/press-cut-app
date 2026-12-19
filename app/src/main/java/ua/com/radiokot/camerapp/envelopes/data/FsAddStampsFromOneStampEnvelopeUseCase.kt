@@ -17,8 +17,6 @@
    along with Press-Cut. If not, see <http://www.gnu.org/licenses/>.
 */
 
-@file:OptIn(ExperimentalSerializationApi::class)
-
 package ua.com.radiokot.camerapp.envelopes.data
 
 import android.content.ContentResolver

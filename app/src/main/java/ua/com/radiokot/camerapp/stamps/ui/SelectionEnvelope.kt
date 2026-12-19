@@ -54,6 +54,7 @@ import kotlinx.coroutines.isActive
 import ua.com.radiokot.camerapp.ui.AppTheme
 import ua.com.radiokot.camerapp.ui.LocalColors
 import ua.com.radiokot.camerapp.ui.paperBackground
+import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun Modifier.selectionEnvelope(
@@ -64,7 +65,7 @@ fun Modifier.selectionEnvelope(
     val colors = LocalColors.current
 
     return drawWithCache {
-        val (width, height) = size
+        val [width, height] = size
         val overlap = 1.dp.toPx()
         val roundingPathEffect = PathEffect.cornerPathEffect(6.dp.toPx())
 
@@ -159,7 +160,7 @@ private fun SelectionEnvelopePreview() {
 
             LaunchedEffect(Unit) {
                 while (isActive) {
-                    delay(1000)
+                    delay(1.seconds)
                     animationProgress.animateTo(
                         targetValue =
                             if (animationProgress.targetValue == 1f)

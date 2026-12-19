@@ -80,7 +80,7 @@ class NewStampViewModel(
         this.showToastOnSave = showToastOnSave
 
         if (receivedImageUri != null) {
-            val (bitmapRenderer, bitmapRendererCreationError) =
+            val [bitmapRenderer, bitmapRendererCreationError] =
                 createBitmapRenderer(
                     imageUri = receivedImageUri,
                 )

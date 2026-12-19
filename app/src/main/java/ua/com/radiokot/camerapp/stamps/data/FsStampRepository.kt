@@ -176,6 +176,7 @@ class FsStampRepository(
                     stream,
                 )
             } else {
+                @Suppress("DEPRECATION")
                 imageBitmap.compress(
                     Bitmap.CompressFormat.WEBP,
                     90,
@@ -444,7 +445,7 @@ class FsStampRepository(
                 }
             }
         }
-            .map { (stampId, sourcePath, destinationPath) ->
+            .map { [stampId, sourcePath, destinationPath] ->
                 movedStampPathsById[stampId] = sourcePath to destinationPath
                 movedStampPathsById.size to stampIds.size
             }
@@ -460,7 +461,7 @@ class FsStampRepository(
                             return@forEach
                         }
 
-                        val (_, destinationPath) = movedStampPathsById.getValue(stamp.id)
+                        val [_, destinationPath] = movedStampPathsById.getValue(stamp.id)
 
                         cache[i] = stamp.copy(
                             newCollectionId = destinationCollectionId,
@@ -474,7 +475,7 @@ class FsStampRepository(
                     pathsWithMimeType =
                         movedStampPathsById
                             .values
-                            .flatMapTo(mutableListOf()) { (sourcePath, destinationPath) ->
+                            .flatMapTo(mutableListOf()) { [sourcePath, destinationPath] ->
                                 sequenceOf(
                                     sourcePath to STAMP_FILE_CONTENT_TYPE,
                                     destinationPath to STAMP_FILE_CONTENT_TYPE,

@@ -266,7 +266,7 @@ class FsCreateOneStampEnvelopeUseCase(
 
         stamps.forEach { stamp ->
             val file = stampRepository.getStampFile(stamp)
-            val (fileContent, imageSize) = stampRepository.getStampImageBytesAndSize(stamp)
+            val [fileContent, imageSize] = stampRepository.getStampImageBytesAndSize(stamp)
 
             outImageSizesByStamp[stamp] = imageSize
 

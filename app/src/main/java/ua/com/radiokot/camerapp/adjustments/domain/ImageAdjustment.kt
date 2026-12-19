@@ -119,7 +119,7 @@ class ImageAdjustment(
                 }
 
                 Kind.Vibrance -> {
-                    val (r, g, b) = rgb
+                    val [r, g, b] = rgb
                     val max = maxOf(r, g, b)
                     val min = minOf(r, g, b)
                     val chroma = (max - min) / 255f
