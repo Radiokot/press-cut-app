@@ -38,6 +38,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -66,6 +67,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -76,6 +79,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
@@ -477,13 +485,45 @@ private fun StampCutScreenScaffold(
             }
         }
 
+    val pressCutterAndCut = remember(cut, playCutSound, cutterInteractionSource, coroutineScope) {
+        var started = 0
+
+        fun(pressPosition: Offset) {
+            if (++started > 1) {
+                return
+            }
+
+            // Animate and do the cut.
+            coroutineScope.launch {
+                val pressInteraction = PressInteraction.Press(pressPosition)
+                cutterInteractionSource.emit(pressInteraction)
+                if (playCutSound != null) {
+                    withContext(Dispatchers.IO) {
+                        playCutSound()
+                    }
+                }
+                cut()
+                cutterInteractionSource.emit(
+                    PressInteraction.Cancel(
+                        pressInteraction
+                    )
+                )
+            }
+        }
+    }
+
+    val cutterFocusRequester = remember(::FocusRequester)
+    LaunchedEffect(cutterFocusRequester) {
+        cutterFocusRequester.requestFocus()
+    }
+
     renderedImage(
         Modifier
             .testTag("renderedImage")
             .fillMaxSize()
             // Cut on long press.
             .pointerInput(
-                cut,
+                pressCutterAndCut,
             ) {
                 // Have to detect long press this way
                 // because image source consumes down first.
@@ -511,22 +551,7 @@ private fun StampCutScreenScaffold(
                         return@awaitEachGesture
                     }
 
-                    // Animate and do the cut.
-                    coroutineScope.launch {
-                        val pressInteraction = PressInteraction.Press(down.position)
-                        cutterInteractionSource.emit(pressInteraction)
-                        if (playCutSound != null) {
-                            withContext(Dispatchers.IO) {
-                                playCutSound()
-                            }
-                        }
-                        cut()
-                        cutterInteractionSource.emit(
-                            PressInteraction.Cancel(
-                                pressInteraction
-                            )
-                        )
-                    }
+                    pressCutterAndCut(down.position)
                 }
             },
         cutterShapeRectInViewfinderState,
@@ -541,6 +566,25 @@ private fun StampCutScreenScaffold(
         modifier = Modifier
             .requiredSize(cutterSize)
             .onPlaced(cutterLayoutCoordinatesState::value::set)
+            // Cut on volume up/down.
+            .onKeyEvent { keyEvent ->
+                if (keyEvent.key != Key.VolumeUp && keyEvent.key != Key.VolumeDown) {
+                    return@onKeyEvent false
+                }
+
+                if (keyEvent.type == KeyEventType.KeyDown
+                    && keyEvent.nativeKeyEvent.repeatCount == 0
+                ) {
+                    pressCutterAndCut(
+                        cutterShapeRectInViewfinderState.value?.center
+                            ?: Offset.Zero
+                    )
+                }
+
+                return@onKeyEvent true
+            }
+            .focusRequester(cutterFocusRequester)
+            .focusable()
     )
 
     if (cutImage != null && cutterShapeRectInViewfinder != null) {
